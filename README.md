@@ -1,4 +1,4 @@
-# EG2 Decision Workbench
+# Decider — EG2 Decision Workbench
 
 Local, offline-first workbench for testing on-device single-pass decision models with **MediaPipe `DecisionMaker`** and **EmbeddingGemma 2** (`embeddinggemma-2-text-270m.litertlm`, Apache 2.0).
 
@@ -7,8 +7,8 @@ Supports **Choice routing**, **Boolean checks**, **Rubric scoring**, **Multi-que
 ## Quickstart
 
 ```bash
-git clone git@github.com:Sadman007/ml-learning.git
-cd ml-learning
+git clone git@github.com:Sadman007/decider.git
+cd decider
 ./setup.sh --run
 ```
 
