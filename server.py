@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import base64
+import importlib.util
+import io
+import math
 import os
 import subprocess
 import sys
@@ -9,7 +13,9 @@ import threading
 import time
 import uuid
 from pathlib import Path
-from typing import Dict, List, Literal, Optional
+from typing import Dict, List, Literal, Optional, Tuple
+
+import numpy as np
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -476,6 +482,178 @@ class DecisionService:
             self._engines.clear()
 
 
+class VisionService:
+    """Optional lazy-loaded multimodal EmbeddingGemma 2 (440M text+vision) classifier."""
+
+    MODEL_ID = "google/embeddinggemma-2"
+
+    def __init__(self, gpu_name: Optional[str]) -> None:
+        self.gpu_name = gpu_name
+        self._lock = threading.Lock()
+        self._model = None
+        self._device: Optional[str] = None
+        self._load_ms: float = 0.0
+        self._criteria_cache: Dict[Tuple[str, Tuple[Tuple[str, str], ...], bool], Tuple[List[str], np.ndarray]] = {}
+        self.available = (
+            importlib.util.find_spec("torch") is not None
+            and importlib.util.find_spec("sentence_transformers") is not None
+            and importlib.util.find_spec("PIL") is not None
+        )
+
+    def _resolve_device(self, requested: Optional[DelegateName]) -> Tuple[DelegateName, str]:
+        import torch
+
+        want_gpu = (requested or "gpu") == "gpu"
+        if want_gpu and torch.cuda.is_available():
+            return "gpu", "cuda"
+        return "cpu", "cpu"
+
+    def _ensure_model_unlocked(self, requested: Optional[DelegateName]) -> Tuple[DelegateName, str, Optional[float]]:
+        if not self.available:
+            raise HTTPException(
+                status_code=503,
+                detail="Vision mode dependencies not installed. Run ./setup.sh --vision first.",
+            )
+        import torch
+        from sentence_transformers import SentenceTransformer
+
+        active_delegate, target_device = self._resolve_device(requested)
+        just_loaded_ms: Optional[float] = None
+
+        if self._model is None:
+            t0 = time.perf_counter()
+            dtype = torch.bfloat16 if target_device == "cuda" else torch.float32
+            self._model = SentenceTransformer(
+                self.MODEL_ID,
+                device=target_device,
+                token=False,
+                config_kwargs={"audio_config": None},
+                model_kwargs={"dtype": dtype},
+            )
+            self._device = target_device
+            self._load_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+            just_loaded_ms = self._load_ms
+        elif self._device != target_device:
+            t0 = time.perf_counter()
+            dtype = torch.bfloat16 if target_device == "cuda" else torch.float32
+            self._model.to(device=target_device, dtype=dtype)
+            self._device = target_device
+            self._load_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+            just_loaded_ms = self._load_ms
+            self._criteria_cache.clear()
+
+        return active_delegate, target_device, just_loaded_ms
+
+    def _backend_label(self, delegate: DelegateName) -> str:
+        if delegate == "gpu":
+            return f"PyTorch CUDA · {self.gpu_name}" if self.gpu_name else "PyTorch CUDA · GPU"
+        return "PyTorch · CPU"
+
+    def _get_criteria_matrix_unlocked(
+        self,
+        criteria: Dict[str, str],
+        normalize_prior: bool,
+        device: str,
+    ) -> Tuple[List[str], np.ndarray, float]:
+        key = (device, tuple(criteria.items()), normalize_prior)
+        if key in self._criteria_cache:
+            keys, mat = self._criteria_cache[key]
+            return keys, mat, 0.0
+
+        t0 = time.perf_counter()
+        keys = list(criteria.keys())
+        descs = list(criteria.values())
+        vecs = np.asarray(
+            self._model.encode(descs, normalize_embeddings=True, show_progress_bar=False),
+            dtype=np.float32,
+        )
+        if normalize_prior and len(vecs) >= 2:
+            vecs = vecs - vecs.mean(axis=0, keepdims=True)
+            norms = np.linalg.norm(vecs, axis=1, keepdims=True)
+            vecs = vecs / np.maximum(norms, 1e-8)
+
+        if len(self._criteria_cache) >= 16:
+            self._criteria_cache.pop(next(iter(self._criteria_cache)))
+        self._criteria_cache[key] = (keys, vecs)
+        prewarm_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        return keys, vecs, prewarm_ms
+
+    def run_vision(self, req: "VisionRequest") -> dict:
+        criteria = {k.strip(): v.strip() for k, v in req.criteria.items() if k.strip() and v.strip()}
+        if len(criteria) < 2:
+            raise HTTPException(status_code=422, detail="Provide at least 2 non-empty criteria.")
+
+        with self._lock:
+            active_delegate, device, load_ms = self._ensure_model_unlocked(req.delegate)
+            if req.prewarm_only:
+                keys, _, prewarm_ms = self._get_criteria_matrix_unlocked(
+                    criteria, req.normalize_prior, device
+                )
+                return {
+                    "prewarm_only": True,
+                    "prewarm_ms": prewarm_ms,
+                    "load_ms": load_ms,
+                    "delegate": active_delegate,
+                    "backend_label": self._backend_label(active_delegate),
+                    "classes": keys,
+                }
+
+            if not req.image_b64 and not req.text.strip():
+                raise HTTPException(
+                    status_code=422,
+                    detail="Paste or upload an image (or enter text) to evaluate.",
+                )
+
+            payload: dict = {}
+            if req.image_b64:
+                from PIL import Image
+
+                raw_b64 = req.image_b64.split(",", 1)[-1]
+                try:
+                    img_bytes = base64.b64decode(raw_b64)
+                    img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+                except Exception as exc:
+                    raise HTTPException(status_code=422, detail=f"Invalid image data: {exc}") from exc
+                payload["image"] = img
+            if req.text.strip():
+                payload["text"] = req.text.strip()
+
+            keys, mat, prewarm_ms = self._get_criteria_matrix_unlocked(
+                criteria, req.normalize_prior, device
+            )
+            t0 = time.perf_counter()
+            inp = payload if "image" in payload else payload["text"]
+            q_vec = np.asarray(
+                self._model.encode(inp, normalize_embeddings=True, show_progress_bar=False),
+                dtype=np.float32,
+            )
+            sims = mat @ q_vec
+            temp = req.temperature if req.temperature > 0 else 0.07
+            logits = (sims - float(np.max(sims))) / temp
+            exps = np.exp(logits)
+            probs = exps / float(np.sum(exps))
+            eval_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+
+            paired = sorted(
+                ((k, float(p), float(s)) for k, p, s in zip(keys, probs, sims)),
+                key=lambda x: x[1],
+                reverse=True,
+            )
+            top_key = paired[0][0]
+            margin = paired[0][1] - (paired[1][1] if len(paired) > 1 else 0.0)
+            return {
+                "selected_key": top_key,
+                "probabilities": {k: round(p, 5) for k, p, _ in paired},
+                "similarities": {k: round(s, 4) for k, _, s in paired},
+                "confidence": round(max(0.0, min(1.0, margin)), 5),
+                "eval_ms": eval_ms,
+                "prewarm_ms": prewarm_ms if prewarm_ms > 0 else None,
+                "load_ms": load_ms,
+                "delegate": active_delegate,
+                "backend_label": self._backend_label(active_delegate),
+            }
+
+
 # --- Request Schemas ---
 
 class DelegateRequest(BaseModel):
@@ -534,10 +712,21 @@ class FewShotEvalRequest(BaseModel):
     delegate: Optional[DelegateName] = None
 
 
+class VisionRequest(BaseModel):
+    image_b64: Optional[str] = None
+    text: str = ""
+    criteria: Dict[str, str]
+    normalize_prior: bool = True
+    temperature: float = 0.0
+    prewarm_only: bool = False
+    delegate: Optional[DelegateName] = None
+
+
 # --- App wiring ---
 
 service = DecisionService(MODEL_PATH)
-app = FastAPI(title="EG2 Decision Workbench", version="1.1.0")
+vision_service = VisionService(service.gpu_name)
+app = FastAPI(title="EG2 Decision Workbench", version="1.2.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
@@ -548,7 +737,10 @@ def index() -> FileResponse:
 
 @app.get("/api/status")
 def api_status(delegate: Optional[DelegateName] = None) -> dict:
-    return service.status(delegate)
+    st = service.status(delegate)
+    st["vision_available"] = vision_service.available
+    st["vision_loaded"] = vision_service._model is not None
+    return st
 
 
 @app.post("/api/delegate")
@@ -584,6 +776,11 @@ def api_fewshot_fit(req: FewShotFitRequest) -> dict:
 @app.post("/api/fewshot/eval")
 def api_fewshot_eval(req: FewShotEvalRequest) -> dict:
     return service.eval_fewshot(req)
+
+
+@app.post("/api/vision")
+def api_vision(req: VisionRequest) -> dict:
+    return vision_service.run_vision(req)
 
 
 if __name__ == "__main__":

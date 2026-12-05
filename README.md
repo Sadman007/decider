@@ -2,7 +2,7 @@
 
 Local, offline-first workbench for testing on-device single-pass decision models with **MediaPipe `DecisionMaker`** and **EmbeddingGemma 2** (`embeddinggemma-2-text-270m.litertlm`, Apache 2.0).
 
-Supports **Choice routing**, **Boolean checks**, **Rubric scoring**, **Multi-question schemas**, and **Few-shot fitted heads** (`export_fitted_head`)—with automatic GPU acceleration (LiteRT WebGPU/Vulkan) when available and seamless **CPU-only fallback** (XNNPACK) on machines without a GPU.
+Supports **Choice routing**, **Boolean checks**, **Rubric scoring**, **Multi-question schemas**, **Few-shot fitted heads** (`export_fitted_head`), and optional **Vision (screenshot/image + caption)** classification via `google/embeddinggemma-2`—with automatic GPU acceleration (LiteRT WebGPU/Vulkan + CUDA) and seamless **CPU-only fallback** on machines without a GPU.
 
 ## Quickstart
 
@@ -10,6 +10,9 @@ Supports **Choice routing**, **Boolean checks**, **Rubric scoring**, **Multi-que
 git clone git@github.com:Sadman007/decider.git
 cd decider
 ./setup.sh --run
+
+# Optional: include PyTorch + sentence-transformers for the Vision tab (screenshot paste/upload)
+./setup.sh --vision --run
 ```
 
 Then open **http://127.0.0.1:8000** in your browser.
@@ -41,3 +44,4 @@ DECISION_DELEGATE=cpu .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --
 - `POST /api/score` — ordered rubric grading (`ScoreQuestion`, expected score + level probabilities)
 - `POST /api/schema` — evaluate boolean + choice + score together in one call (`evaluate_schema`)
 - `POST /api/fewshot/fit` & `POST /api/fewshot/eval` — fit and evaluate lightweight few-shot linear heads (`export_fitted_head`)
+- `POST /api/vision` — optional screenshot/image (+ optional caption) classification via lazy-loaded `google/embeddinggemma-2` (440M text+vision, requires `./setup.sh --vision`)

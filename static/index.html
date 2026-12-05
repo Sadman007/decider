@@ -51,6 +51,7 @@
         <button type="button" role="tab" class="mtab" data-mode="score" aria-selected="false">Score</button>
         <button type="button" role="tab" class="mtab" data-mode="schema" aria-selected="false">Schema</button>
         <button type="button" role="tab" class="mtab" data-mode="fewshot" aria-selected="false">Few-Shot</button>
+        <button type="button" role="tab" class="mtab" data-mode="vision" aria-selected="false">Vision</button>
       </nav>
 
       <main class="workspace">
@@ -60,7 +61,7 @@
             <div class="preset-bar" id="preset-bar" aria-label="Presets"></div>
           </div>
 
-          <div class="field-group">
+          <div class="field-group" id="shared-input-group">
             <label class="field-label" for="input-text">Input Text</label>
             <textarea id="input-text" class="text-area" rows="3" placeholder="Enter text to evaluate..."></textarea>
           </div>
@@ -144,6 +145,43 @@
             </div>
           </div>
 
+          <!-- VISION CONTROLS -->
+          <div class="mode-panel" id="panel-vision" hidden>
+            <div class="field-group">
+              <div class="field-head">
+                <span class="field-label">Screenshot / Image (Paste Ctrl+V, Drop, or Pick)</span>
+                <button type="button" class="link-btn" id="btn-clear-img" hidden>Clear image</button>
+              </div>
+              <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Paste, drop, or select an image">
+                <input type="file" id="vision-file" accept="image/*" hidden />
+                <div class="drop-empty" id="drop-empty">Paste screenshot with <strong>Ctrl+V</strong>, drag &amp; drop, or click to pick PNG/JPG</div>
+                <div class="drop-preview" id="drop-preview" hidden>
+                  <img id="vision-preview-img" alt="Selected screenshot preview" />
+                  <span class="mono-note" id="vision-img-meta"></span>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vision-text">Optional Post Caption</label>
+              <textarea id="vision-text" class="text-area" rows="2" placeholder="Optional caption text alongside the screenshot (leave blank for image-only)..."></textarea>
+            </div>
+            <div class="field-head">
+              <span class="field-label">Candidate Criteria</span>
+              <button type="button" class="link-btn" id="btn-add-vision">+ Add class</button>
+            </div>
+            <div class="kv-list" id="vision-list"></div>
+            <div class="inline-opts">
+              <label class="check-opt">
+                <input type="checkbox" id="vision-prior" checked />
+                <span>Normalize prior</span>
+              </label>
+              <label class="num-opt">
+                <span>Temp</span>
+                <input type="number" id="vision-temp" min="0" max="5" step="0.01" value="0" />
+              </label>
+            </div>
+          </div>
+
           <div class="action-bar">
             <button type="button" class="btn btn-secondary" id="btn-secondary">Prewarm</button>
             <button type="button" class="btn btn-primary" id="btn-run">
@@ -192,6 +230,7 @@
       <button type="button" role="tab" class="edge-tab" data-mode="score" aria-selected="false">Score</button>
       <button type="button" role="tab" class="edge-tab" data-mode="schema" aria-selected="false">Schema</button>
       <button type="button" role="tab" class="edge-tab" data-mode="fewshot" aria-selected="false">Few-Shot</button>
+      <button type="button" role="tab" class="edge-tab" data-mode="vision" aria-selected="false">Vision</button>
     </aside>
   </div>
 

@@ -11,6 +11,7 @@ VENV_DIR="$ROOT_DIR/.venv"
 
 RUN_AFTER=false
 FORCE_CPU=false
+WITH_VISION=false
 HOST="127.0.0.1"
 PORT="8000"
 
@@ -20,6 +21,7 @@ Usage: ./setup.sh [options]
 
 Options:
   --run          Start the web workbench right after setup
+  --vision       Also install optional PyTorch + sentence-transformers for image classification (google/embeddinggemma-2)
   --cpu          Force CPU-only mode (skip GPU probe)
   --host HOST    Bind host for --run (default: 127.0.0.1)
   --port PORT    Bind port for --run (default: 8000)
@@ -30,6 +32,7 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --run) RUN_AFTER=true; shift ;;
+    --vision) WITH_VISION=true; shift ;;
     --cpu) FORCE_CPU=true; shift ;;
     --host) HOST="$2"; shift 2 ;;
     --port) PORT="$2"; shift 2 ;;
@@ -63,6 +66,11 @@ fi
 echo "==> Installing Python dependencies..."
 "$VENV_DIR/bin/pip" install --upgrade pip --quiet
 "$VENV_DIR/bin/pip" install --quiet -r "$ROOT_DIR/requirements.txt"
+
+if [[ "$WITH_VISION" == "true" ]]; then
+  echo "==> Installing optional Vision dependencies (PyTorch + sentence-transformers)..."
+  "$VENV_DIR/bin/pip" install -r "$ROOT_DIR/requirements-vision.txt"
+fi
 
 echo "==> Checking EmbeddingGemma 2 model (~157 MB, Apache 2.0)..."
 mkdir -p "$MODEL_DIR"

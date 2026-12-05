@@ -5,6 +5,7 @@
     score: { title: "Rubric Score", secondary: "Reset", primary: "Evaluate" },
     schema: { title: "Multi-Question Schema", secondary: "Prewarm", primary: "Evaluate All" },
     fewshot: { title: "Few-Shot Head", secondary: "Fit Head", primary: "Evaluate Head" },
+    vision: { title: "Vision Classifier", secondary: "Prewarm", primary: "Classify Image" },
   };
 
   const PRESETS = {
@@ -116,12 +117,38 @@
         ],
       },
     ],
+    vision: [
+      {
+        name: "FB Feed",
+        text: "",
+        criteria: [
+          ["spam_or_scam", "Scam, phishing, crypto pump, get-rich-quick scheme, fake giveaway, gambling, or engagement-bait asking to comment or DM"],
+          ["ad_or_promo", "Sponsored advertisement, product sales pitch, discount code, flash sale, affiliate link, paid course promotion, or brand marketing"],
+          ["politics_or_news", "National politics, government criticism, military, defense, war, weapons, border conflict, geopolitics, protests, or current affairs opinion"],
+          ["relevant_tech", "Software engineering, on-device machine learning, AI models, Android, ChromeOS, Rust, Linux, developer tools, coding, or tech career"],
+          ["relevant_life", "Living in Taiwan or Taipei, halal food and mosques, newborn baby care and parenting, pet cats, flights between Taipei and Dhaka, or personal finance"],
+          ["unrelated_noise", "Celebrity gossip, sports drama, random memes, viral relationship stories, horoscopes, alcohol or nightlife, and generic social chatter"],
+        ],
+      },
+      {
+        name: "General",
+        text: "",
+        criteria: [
+          ["ad_banner", "Sponsored ad, promotional poster, discount banner, or product sale"],
+          ["meme_or_joke", "Internet meme, comic, joke screenshot, or viral reaction image"],
+          ["code_or_ui", "Code editor, terminal output, software UI, benchmark chart, or technical diagram"],
+          ["photo_life", "Personal photo, food, pets, family, travel, or everyday life scene"],
+        ],
+      },
+    ],
   };
 
   const state = {
     mode: "choice",
     delegate: "gpu",
     gpuAvailable: true,
+    visionAvailable: true,
+    visionImageB64: null,
     loadMsByDelegate: {},
     busy: false,
     fittedHeadId: null,
@@ -184,7 +211,7 @@
   }
 
   // --- Row builders ---
-  function addChoiceRow(key = "", desc = "") {
+  function addChoiceRow(key = "", desc = "", listId = "choice-list") {
     const row = document.createElement("div");
     row.className = "kv-row";
     row.innerHTML = `
@@ -195,10 +222,48 @@
     const ta = row.querySelector("textarea.kv-val");
     ta.addEventListener("input", () => autoResize(ta));
     row.querySelector(".icon-remove").addEventListener("click", () => {
-      if ($("choice-list").children.length > 2) row.remove();
+      if ($(listId).children.length > 2) row.remove();
     });
-    $("choice-list").appendChild(row);
+    $(listId).appendChild(row);
     autoResize(ta);
+  }
+
+  function setVisionImage(dataUrl, label) {
+    state.visionImageB64 = dataUrl;
+    $("vision-preview-img").src = dataUrl;
+    $("vision-img-meta").textContent = label || "Image ready";
+    $("drop-empty").hidden = true;
+    $("drop-preview").hidden = false;
+    $("btn-clear-img").hidden = false;
+  }
+
+  function clearVisionImage() {
+    state.visionImageB64 = null;
+    $("vision-preview-img").removeAttribute("src");
+    $("vision-img-meta").textContent = "";
+    $("drop-empty").hidden = false;
+    $("drop-preview").hidden = true;
+    $("btn-clear-img").hidden = true;
+    $("vision-file").value = "";
+  }
+
+  function loadImageFile(file) {
+    if (!file || !file.type.startsWith("image/")) {
+      showError("Please provide a valid PNG, JPG, or WebP image.");
+      return;
+    }
+    clearError();
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const img = new Image();
+      img.onload = () => {
+        const kb = (file.size / 1024).toFixed(0);
+        setVisionImage(dataUrl, `${img.naturalWidth}×${img.naturalHeight} · ${kb} KB`);
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
   }
 
   function renumberRubric() {
@@ -280,6 +345,10 @@
       $("fewshot-list").innerHTML = "";
       p.classes.forEach(([name, lines]) => addFewShotBlock(name, lines));
       invalidateHead();
+    } else if (mode === "vision") {
+      $("vision-list").innerHTML = "";
+      p.criteria.forEach(([k, d]) => addChoiceRow(k, d, "vision-list"));
+      $("vision-text").value = p.text || "";
     }
 
     [...$("preset-bar").children].forEach((btn, i) => {
@@ -318,8 +387,12 @@
     Object.keys(MODE_META).forEach((m) => {
       $(`panel-${m}`).hidden = m !== mode;
     });
+    $("shared-input-group").hidden = mode === "vision";
 
     clearError();
+    if (mode === "vision" && !state.visionAvailable) {
+      showError("Vision dependencies not installed. Run ./setup.sh --vision and restart the server.");
+    }
     renderPresetBar(mode);
     applyPreset(mode, 0);
   }
@@ -361,6 +434,9 @@
       state.loadMsByDelegate = s.load_ms_by_delegate;
     }
     state.gpuAvailable = s.gpu_available !== false && (s.available_delegates || ["gpu", "cpu"]).includes("gpu");
+    if (typeof s.vision_available === "boolean") {
+      state.visionAvailable = s.vision_available;
+    }
     const gpuBtn = $("btn-gpu");
     gpuBtn.disabled = state.busy || !state.gpuAvailable;
     gpuBtn.classList.toggle("is-unavailable", !state.gpuAvailable);
@@ -527,9 +603,9 @@
   }
 
   // --- Payload collectors ---
-  function readChoiceCriteria() {
+  function readChoiceCriteria(listId = "choice-list") {
     const out = {};
-    [...$("choice-list").children].forEach((row) => {
+    [...$(listId).children].forEach((row) => {
       const k = row.querySelector(".kv-key").value.trim();
       const v = row.querySelector(".kv-val").value.trim();
       if (k && v) out[k] = v;
@@ -658,6 +734,26 @@
           data.eval_ms,
           `${data.selected_key} (${((data.probabilities[data.selected_key] || 0) * 100).toFixed(1)}%)`
         );
+      } else if (state.mode === "vision") {
+        outMeta.textContent = "Loading / encoding image...";
+        data = await api("/api/vision", {
+          image_b64: state.visionImageB64,
+          text: $("vision-text").value,
+          criteria: readChoiceCriteria("vision-list"),
+          normalize_prior: $("vision-prior").checked,
+          temperature: Number($("vision-temp").value) || 0,
+          delegate: state.delegate,
+        });
+        if (typeof data.prewarm_ms === "number") {
+          telePrewarm.textContent = `${data.prewarm_ms.toFixed(1)} ms`;
+        }
+        renderChoiceResult(data);
+        pushTape(
+          data.delegate,
+          "vision",
+          data.eval_ms,
+          `${data.selected_key} (${((data.probabilities[data.selected_key] || 0) * 100).toFixed(1)}%)`
+        );
       }
 
       syncDelegateUI(data.delegate, data.backend_label);
@@ -720,6 +816,17 @@
         telePrewarm.textContent = `${data.fit_ms.toFixed(1)} ms`;
         $("fs-head-status").textContent = `Fitted ${(data.size_bytes / 1024).toFixed(1)} KB head in ${data.fit_ms.toFixed(1)} ms`;
         outMeta.textContent = `${data.delegate.toUpperCase()} fitted in ${data.fit_ms.toFixed(1)} ms`;
+      } else if (state.mode === "vision") {
+        const data = await api("/api/vision", {
+          criteria: readChoiceCriteria("vision-list"),
+          normalize_prior: $("vision-prior").checked,
+          temperature: Number($("vision-temp").value) || 0,
+          prewarm_only: true,
+          delegate: state.delegate,
+        });
+        syncDelegateUI(data.delegate, data.backend_label);
+        telePrewarm.textContent = `${data.prewarm_ms.toFixed(1)} ms`;
+        outMeta.textContent = `${data.delegate.toUpperCase()} prewarmed ${data.classes.length} vision classes in ${data.prewarm_ms.toFixed(1)} ms`;
       }
     } catch (err) {
       showError(err.message);
@@ -755,11 +862,51 @@
   $("btn-cpu").addEventListener("click", () => switchDelegate("cpu"));
   btnRun.addEventListener("click", runEvaluate);
   btnSec.addEventListener("click", runSecondary);
-  $("btn-add-choice").addEventListener("click", () => addChoiceRow("", ""));
+  $("btn-add-choice").addEventListener("click", () => addChoiceRow("", "", "choice-list"));
+  $("btn-add-vision").addEventListener("click", () => addChoiceRow("", "", "vision-list"));
   $("btn-add-rubric").addEventListener("click", () => addRubricRow(""));
   $("btn-add-fs").addEventListener("click", () => {
     addFewShotBlock("", "");
     invalidateHead();
+  });
+
+  // Vision drop / paste / file picker
+  const dropZone = $("drop-zone");
+  const visionFile = $("vision-file");
+  dropZone.addEventListener("click", () => visionFile.click());
+  dropZone.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      visionFile.click();
+    }
+  });
+  visionFile.addEventListener("change", (e) => {
+    if (e.target.files?.[0]) loadImageFile(e.target.files[0]);
+  });
+  dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZone.classList.add("is-dragover");
+  });
+  dropZone.addEventListener("dragleave", () => dropZone.classList.remove("is-dragover"));
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("is-dragover");
+    if (e.dataTransfer?.files?.[0]) loadImageFile(e.dataTransfer.files[0]);
+  });
+  $("btn-clear-img").addEventListener("click", (e) => {
+    e.stopPropagation();
+    clearVisionImage();
+  });
+  document.addEventListener("paste", (e) => {
+    if (state.mode !== "vision") return;
+    const items = e.clipboardData?.items || [];
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        e.preventDefault();
+        loadImageFile(item.getAsFile());
+        return;
+      }
+    }
   });
   $("btn-clear-tape").addEventListener("click", () => {
     state.tape = [];
