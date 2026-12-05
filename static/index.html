@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-mode="choice">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EG2 Decision Manual</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23E8B923' stroke='%231D1D1B' stroke-width='2'/%3E%3Crect x='4' y='4' width='20' height='24' rx='2' fill='%23EAE6DC' stroke='%231D1D1B' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/fonts/fonts.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="binder-frame">
+    <div class="manual-leaf">
+      <div class="binder-gutter" aria-hidden="true">
+        <span class="hole"></span>
+        <span class="hole"></span>
+        <span class="colophon">EG2 DECISION MANUAL · REV 1.3</span>
+      </div>
+
+      <header class="topbar">
+        <div class="brand">
+          <h1 class="brand-title">EG2 Decision</h1>
+          <span class="model-tag">270M</span>
+        </div>
+
+        <div class="topbar-meta">
+          <div class="delegate-switch" role="group" aria-label="Inference delegate">
+            <button type="button" class="del-btn is-active" data-delegate="gpu" id="btn-gpu">GPU<span class="gpu-hw" id="gpu-hw"></span></button>
+            <button type="button" class="del-btn" data-delegate="cpu" id="btn-cpu">CPU</button>
+          </div>
+          <div class="telemetry-strip">
+            <div class="telemetry-pair">
+              <span class="tele-label">EVAL</span>
+              <span class="tele-val" id="tele-eval">-- ms</span>
+            </div>
+            <div class="telemetry-pair tele-prewarm">
+              <span class="tele-label">PREWARM</span>
+              <span class="tele-val" id="tele-prewarm">-- ms</span>
+            </div>
+            <div class="telemetry-pair tele-load">
+              <span class="tele-label">LOAD</span>
+              <span class="tele-val" id="tele-load">-- ms</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="mobile-tabs" role="tablist" aria-label="Decision modes">
+        <button type="button" role="tab" class="mtab" data-mode="choice" aria-selected="true">Choice</button>
+        <button type="button" role="tab" class="mtab" data-mode="boolean" aria-selected="false">Boolean</button>
+        <button type="button" role="tab" class="mtab" data-mode="score" aria-selected="false">Score</button>
+        <button type="button" role="tab" class="mtab" data-mode="schema" aria-selected="false">Schema</button>
+        <button type="button" role="tab" class="mtab" data-mode="fewshot" aria-selected="false">Few-Shot</button>
+      </nav>
+
+      <main class="workspace">
+        <section class="pane pane-input" aria-label="Configuration and input">
+          <div class="pane-head">
+            <h2 class="pane-title" id="mode-title">Choice Routing</h2>
+            <div class="preset-bar" id="preset-bar" aria-label="Presets"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-text">Input Text</label>
+            <textarea id="input-text" class="text-area" rows="3" placeholder="Enter text to evaluate..."></textarea>
+          </div>
+
+          <!-- CHOICE CONTROLS -->
+          <div class="mode-panel" id="panel-choice">
+            <div class="field-head">
+              <span class="field-label">Candidate Criteria</span>
+              <button type="button" class="link-btn" id="btn-add-choice">+ Add class</button>
+            </div>
+            <div class="kv-list" id="choice-list"></div>
+            <div class="inline-opts">
+              <label class="check-opt">
+                <input type="checkbox" id="choice-prior" checked />
+                <span>Normalize prior</span>
+              </label>
+              <label class="num-opt">
+                <span>Temp</span>
+                <input type="number" id="choice-temp" min="0" max="5" step="0.05" value="0" />
+              </label>
+            </div>
+          </div>
+
+          <!-- BOOLEAN CONTROLS -->
+          <div class="mode-panel" id="panel-boolean" hidden>
+            <div class="field-group">
+              <label class="field-label" for="bool-condition">Condition</label>
+              <input type="text" id="bool-condition" class="text-input" placeholder="e.g. The customer is requesting a refund." />
+            </div>
+            <div class="inline-opts">
+              <label class="range-opt">
+                <span>Threshold</span>
+                <input type="range" id="bool-threshold" min="0.05" max="0.95" step="0.05" value="0.50" />
+                <output id="bool-threshold-val">0.50</output>
+              </label>
+              <label class="check-opt">
+                <input type="checkbox" id="bool-prior" checked />
+                <span>Normalize prior</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- SCORE CONTROLS -->
+          <div class="mode-panel" id="panel-score" hidden>
+            <div class="field-head">
+              <span class="field-label">Ordered Rubric (0 = lowest)</span>
+              <button type="button" class="link-btn" id="btn-add-rubric">+ Add level</button>
+            </div>
+            <div class="rubric-list" id="rubric-list"></div>
+          </div>
+
+          <!-- SCHEMA CONTROLS -->
+          <div class="mode-panel" id="panel-schema" hidden>
+            <div class="field-group">
+              <label class="field-label" for="schema-bool">Boolean Condition</label>
+              <input type="text" id="schema-bool" class="text-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="schema-choices">Choice Criteria (key: description per line)</label>
+              <textarea id="schema-choices" class="text-area mono-area" rows="4"></textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="schema-rubric">Score Rubric (one level per line, lowest to highest)</label>
+              <textarea id="schema-rubric" class="text-area mono-area" rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- FEW-SHOT CONTROLS -->
+          <div class="mode-panel" id="panel-fewshot" hidden>
+            <div class="field-head">
+              <span class="field-label">Training Examples (one per line)</span>
+              <button type="button" class="link-btn" id="btn-add-fs">+ Add class</button>
+            </div>
+            <div class="fs-list" id="fewshot-list"></div>
+            <div class="fs-meta-bar">
+              <span id="fs-head-status">No head fitted yet.</span>
+              <label class="num-opt">
+                <span>Temp</span>
+                <input type="number" id="fs-temp" min="0" max="5" step="0.05" value="0.15" />
+              </label>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-secondary" id="btn-secondary">Prewarm</button>
+            <button type="button" class="btn btn-primary" id="btn-run">
+              <span id="btn-run-label">Evaluate</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="pane pane-output" aria-label="Calibrated results">
+          <div class="pane-head">
+            <h2 class="pane-title">Readout</h2>
+            <span class="mono-note" id="out-meta">Ready</span>
+          </div>
+
+          <div class="errata-slip" id="errata-slip" role="alert" hidden></div>
+
+          <div id="result-area" class="result-area">
+            <div class="empty-readout">Run an evaluation or press Ctrl+Enter to inspect calibrated probabilities.</div>
+          </div>
+
+          <div class="run-tape">
+            <div class="tape-head">
+              <span class="field-label">Recent Runs</span>
+              <button type="button" class="link-btn" id="btn-clear-tape">Clear</button>
+            </div>
+            <div class="tape-rows" id="tape-rows">
+              <div class="tape-empty">Switch GPU / CPU above and re-run to compare latencies here.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-strip">
+        <span id="foot-model">embeddinggemma-2-text-270m.litertlm</span>
+        <span id="foot-backend">LiteRT WebGPU</span>
+        <span class="foot-hint">Ctrl+Enter to run</span>
+      </footer>
+    </div>
+
+    <aside class="fore-edge-tabs" role="tablist" aria-label="Decision modes">
+      <button type="button" role="tab" class="edge-tab is-active" data-mode="choice" aria-selected="true">Choice</button>
+      <button type="button" role="tab" class="edge-tab" data-mode="boolean" aria-selected="false">Boolean</button>
+      <button type="button" role="tab" class="edge-tab" data-mode="score" aria-selected="false">Score</button>
+      <button type="button" role="tab" class="edge-tab" data-mode="schema" aria-selected="false">Schema</button>
+      <button type="button" role="tab" class="edge-tab" data-mode="fewshot" aria-selected="false">Few-Shot</button>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

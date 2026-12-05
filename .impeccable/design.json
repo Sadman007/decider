@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T06:15:00Z",
+  "title": "Design System: EG2 Decision Workbench",
+  "extensions": {
+    "colorMeta": {
+      "choice": {
+        "role": "primary",
+        "displayName": "Chrome Yellow",
+        "canonical": "oklch(80.6% 0.157 89.1)",
+        "tonalRamp": [
+          "oklch(16% 0.055 89.1)",
+          "oklch(27% 0.102 89.1)",
+          "oklch(39% 0.142 89.1)",
+          "oklch(51% 0.157 89.1)",
+          "oklch(63% 0.149 89.1)",
+          "oklch(75% 0.118 89.1)",
+          "oklch(86% 0.071 89.1)",
+          "oklch(95% 0.031 89.1)"
+        ]
+      },
+      "boolean": {
+        "role": "secondary",
+        "displayName": "Oxide Orange",
+        "canonical": "oklch(57.2% 0.164 41.2)",
+        "tonalRamp": [
+          "oklch(16% 0.058 41.2)",
+          "oklch(27% 0.107 41.2)",
+          "oklch(39% 0.148 41.2)",
+          "oklch(51% 0.164 41.2)",
+          "oklch(63% 0.156 41.2)",
+          "oklch(75% 0.123 41.2)",
+          "oklch(86% 0.074 41.2)",
+          "oklch(95% 0.033 41.2)"
+        ]
+      },
+      "score": {
+        "role": "secondary",
+        "displayName": "Field Grass",
+        "canonical": "oklch(49.9% 0.113 143.9)",
+        "tonalRamp": [
+          "oklch(16% 0.040 143.9)",
+          "oklch(27% 0.073 143.9)",
+          "oklch(39% 0.102 143.9)",
+          "oklch(51% 0.113 143.9)",
+          "oklch(63% 0.107 143.9)",
+          "oklch(75% 0.085 143.9)",
+          "oklch(86% 0.051 143.9)",
+          "oklch(95% 0.023 143.9)"
+        ]
+      },
+      "schema": {
+        "role": "secondary",
+        "displayName": "Deep Teal",
+        "canonical": "oklch(48.8% 0.080 191.4)",
+        "tonalRamp": [
+          "oklch(16% 0.028 191.4)",
+          "oklch(27% 0.052 191.4)",
+          "oklch(39% 0.072 191.4)",
+          "oklch(51% 0.080 191.4)",
+          "oklch(63% 0.076 191.4)",
+          "oklch(75% 0.060 191.4)",
+          "oklch(86% 0.036 191.4)",
+          "oklch(95% 0.016 191.4)"
+        ]
+      },
+      "fewshot": {
+        "role": "secondary",
+        "displayName": "Binder Ultramarine",
+        "canonical": "oklch(42.8% 0.131 261.5)",
+        "tonalRamp": [
+          "oklch(16% 0.046 261.5)",
+          "oklch(27% 0.085 261.5)",
+          "oklch(39% 0.118 261.5)",
+          "oklch(51% 0.131 261.5)",
+          "oklch(63% 0.125 261.5)",
+          "oklch(75% 0.099 261.5)",
+          "oklch(86% 0.059 261.5)",
+          "oklch(95% 0.026 261.5)"
+        ]
+      },
+      "errata": {
+        "role": "tertiary",
+        "displayName": "Vermilion Errata",
+        "canonical": "oklch(52.5% 0.186 30.6)",
+        "tonalRamp": [
+          "oklch(16% 0.065 30.6)",
+          "oklch(27% 0.121 30.6)",
+          "oklch(39% 0.167 30.6)",
+          "oklch(51% 0.186 30.6)",
+          "oklch(63% 0.176 30.6)",
+          "oklch(75% 0.139 30.6)",
+          "oklch(86% 0.084 30.6)",
+          "oklch(95% 0.037 30.6)"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Binder Cloth",
+        "canonical": "oklch(28.1% 0.006 91.6)",
+        "tonalRamp": [
+          "oklch(16% 0.002 91.6)",
+          "oklch(27% 0.004 91.6)",
+          "oklch(39% 0.005 91.6)",
+          "oklch(51% 0.006 91.6)",
+          "oklch(63% 0.005 91.6)",
+          "oklch(75% 0.004 91.6)",
+          "oklch(86% 0.003 91.6)",
+          "oklch(95% 0.001 91.6)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Milk-Acetate Cardstock",
+        "canonical": "oklch(92.5% 0.014 88.7)",
+        "tonalRamp": [
+          "oklch(16% 0.005 88.7)",
+          "oklch(27% 0.009 88.7)",
+          "oklch(39% 0.013 88.7)",
+          "oklch(51% 0.014 88.7)",
+          "oklch(63% 0.013 88.7)",
+          "oklch(75% 0.011 88.7)",
+          "oklch(86% 0.006 88.7)",
+          "oklch(95% 0.003 88.7)"
+        ]
+      },
+      "paper-top": {
+        "role": "neutral",
+        "displayName": "Cardstock Crown",
+        "canonical": "oklch(93.7% 0.012 91.5)",
+        "tonalRamp": [
+          "oklch(16% 0.004 91.5)",
+          "oklch(27% 0.008 91.5)",
+          "oklch(39% 0.011 91.5)",
+          "oklch(51% 0.012 91.5)",
+          "oklch(63% 0.012 91.5)",
+          "oklch(75% 0.009 91.5)",
+          "oklch(86% 0.006 91.5)",
+          "oklch(95% 0.002 91.5)"
+        ]
+      },
+      "paper-bottom": {
+        "role": "neutral",
+        "displayName": "Cardstock Base",
+        "canonical": "oklch(90.7% 0.017 88.0)",
+        "tonalRamp": [
+          "oklch(16% 0.006 88.0)",
+          "oklch(27% 0.011 88.0)",
+          "oklch(39% 0.015 88.0)",
+          "oklch(51% 0.017 88.0)",
+          "oklch(63% 0.016 88.0)",
+          "oklch(75% 0.013 88.0)",
+          "oklch(86% 0.008 88.0)",
+          "oklch(95% 0.003 88.0)"
+        ]
+      },
+      "paper-field": {
+        "role": "neutral",
+        "displayName": "Cream Field",
+        "canonical": "oklch(96.1% 0.011 89.7)",
+        "tonalRamp": [
+          "oklch(16% 0.004 89.7)",
+          "oklch(27% 0.007 89.7)",
+          "oklch(39% 0.010 89.7)",
+          "oklch(51% 0.011 89.7)",
+          "oklch(63% 0.011 89.7)",
+          "oklch(75% 0.008 89.7)",
+          "oklch(86% 0.005 89.7)",
+          "oklch(95% 0.002 89.7)"
+        ]
+      },
+      "paper-band": {
+        "role": "neutral",
+        "displayName": "Tonal Band",
+        "canonical": "oklch(89.5% 0.017 88.0)",
+        "tonalRamp": [
+          "oklch(16% 0.006 88.0)",
+          "oklch(27% 0.011 88.0)",
+          "oklch(39% 0.015 88.0)",
+          "oklch(51% 0.017 88.0)",
+          "oklch(63% 0.016 88.0)",
+          "oklch(75% 0.013 88.0)",
+          "oklch(86% 0.008 88.0)",
+          "oklch(95% 0.003 88.0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "oklch(23.0% 0.004 106.7)",
+        "tonalRamp": [
+          "oklch(16% 0.001 106.7)",
+          "oklch(27% 0.002 106.7)",
+          "oklch(39% 0.003 106.7)",
+          "oklch(51% 0.004 106.7)",
+          "oklch(63% 0.004 106.7)",
+          "oklch(75% 0.003 106.7)",
+          "oklch(86% 0.002 106.7)",
+          "oklch(95% 0.001 106.7)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "oklch(43.1% 0.010 91.6)",
+        "tonalRamp": [
+          "oklch(16% 0.004 91.6)",
+          "oklch(27% 0.007 91.6)",
+          "oklch(39% 0.009 91.6)",
+          "oklch(51% 0.010 91.6)",
+          "oklch(63% 0.010 91.6)",
+          "oklch(75% 0.008 91.6)",
+          "oklch(86% 0.005 91.6)",
+          "oklch(95% 0.002 91.6)"
+        ]
+      },
+      "ink-inverse": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(100.0% 0.000 0.0)",
+        "tonalRamp": [
+          "oklch(16% 0.000 0.0)",
+          "oklch(27% 0.000 0.0)",
+          "oklch(39% 0.000 0.0)",
+          "oklch(51% 0.000 0.0)",
+          "oklch(63% 0.000 0.0)",
+          "oklch(75% 0.000 0.0)",
+          "oklch(86% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(76.7% 0.020 90.6)",
+        "tonalRamp": [
+          "oklch(16% 0.007 90.6)",
+          "oklch(27% 0.013 90.6)",
+          "oklch(39% 0.018 90.6)",
+          "oklch(51% 0.020 90.6)",
+          "oklch(63% 0.019 90.6)",
+          "oklch(75% 0.015 90.6)",
+          "oklch(86% 0.009 90.6)",
+          "oklch(95% 0.004 90.6)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Warm Lead",
+        "canonical": "oklch(62.8% 0.019 88.0)",
+        "tonalRamp": [
+          "oklch(16% 0.006 88.0)",
+          "oklch(27% 0.012 88.0)",
+          "oklch(39% 0.017 88.0)",
+          "oklch(51% 0.019 88.0)",
+          "oklch(63% 0.018 88.0)",
+          "oklch(75% 0.014 88.0)",
+          "oklch(86% 0.008 88.0)",
+          "oklch(95% 0.004 88.0)"
+        ]
+      },
+      "bar-muted": {
+        "role": "neutral",
+        "displayName": "Charcoal Bar",
+        "canonical": "oklch(41.6% 0.013 95.4)",
+        "tonalRamp": [
+          "oklch(16% 0.005 95.4)",
+          "oklch(27% 0.009 95.4)",
+          "oklch(39% 0.012 95.4)",
+          "oklch(51% 0.013 95.4)",
+          "oklch(63% 0.013 95.4)",
+          "oklch(75% 0.010 95.4)",
+          "oklch(86% 0.006 95.4)",
+          "oklch(95% 0.003 95.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Winning decision verdict headline inside the readout verdict box."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Manual brand title in the top header bar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Primary input and readout pane headings."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary Evaluate and secondary Prewarm / Fit Head action buttons."
+      },
+      "tab": {
+        "displayName": "Tab",
+        "purpose": "Stepped vertical fore-edge section divider tabs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Human-authored evaluation inputs, criteria descriptions, and empty readout text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase condensed form group headings and section dividers."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Large tabular numeric badge inside the calibrated verdict chip."
+      },
+      "mono": {
+        "displayName": "Mono Readout",
+        "purpose": "Telemetry values, probability labels, schema headers, errata slips, and monospace editors."
+      },
+      "mono-sm": {
+        "displayName": "Mono Controls",
+        "purpose": "Delegate toggle, model tag, preset chips, inline controls, recent-run tape, and footer strip."
+      }
+    },
+    "shadows": [
+      {
+        "name": "manual-leaf",
+        "value": "inset 0 1px 0 rgba(255, 253, 247, 0.72), inset 1px 0 0 rgba(255, 253, 247, 0.45), 0 3px 0 rgba(29, 29, 27, 0.45), 0 14px 32px rgba(0, 0, 0, 0.34)",
+        "purpose": "Physical cardstock bevel, stacked page-edge thickness, and ambient desk grounding on the outer reading leaf."
+      },
+      {
+        "name": "binder-hole",
+        "value": "inset 1px 2px 3px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 253, 247, 0.7)",
+        "purpose": "Recessed depth inside the two 16px punched left-gutter binder holes."
+      },
+      {
+        "name": "edge-tab-rest",
+        "value": "inset 5px 0 6px -4px rgba(0, 0, 0, 0.35), 2px 3px 6px rgba(0, 0, 0, 0.25)",
+        "purpose": "Resting fore-edge tabs tucked slightly beneath the right edge of the reading leaf."
+      },
+      {
+        "name": "edge-tab-active",
+        "value": "3px 3px 8px rgba(0, 0, 0, 0.28)",
+        "purpose": "Active fore-edge tab elevated flush with the 5px right spine stripe."
+      }
+    ],
+    "motion": [
+      {
+        "name": "snap",
+        "value": "90ms steps(2, end)",
+        "purpose": "Two-step mechanical detent for all button inversions, tab slides, border darkens, and probability bar updates."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none !important",
+        "purpose": "Disables all transitions immediately under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Section-hued Evaluate trigger with square-capped right arrow that snaps to solid Print Ink on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><span>Evaluate</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"square\" /></svg></button>",
+      "css": ".ds-btn-primary { appearance: none; min-width: 220px; border: 1.5px solid var(--rule-strong, #1D1D1B); border-radius: 5px; padding: 10px 18px; background: var(--section-bg, #E8B923); color: var(--section-ink, #1D1D1B); font-family: var(--font-head, 'Archivo Narrow', 'Arial Narrow', sans-serif); font-size: 17px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; transition: background-color var(--snap, 90ms steps(2, end)), color var(--snap, 90ms steps(2, end)); } .ds-btn-primary:hover:not(:disabled) { background: var(--ink, #1D1D1B); color: var(--paper, #EAE6DC); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink, #1D1D1B); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.55; cursor: wait; }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cardstock secondary trigger for Prewarm, Fit Head, and Reset actions with mechanical ink inversion.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Prewarm</button>",
+      "css": ".ds-btn-secondary { appearance: none; border: 1.5px solid var(--rule-strong, #1D1D1B); border-radius: 5px; padding: 10px 18px; background: var(--paper, #EAE6DC); color: var(--ink, #1D1D1B); font-family: var(--font-head, 'Archivo Narrow', 'Arial Narrow', sans-serif); font-size: 17px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background-color var(--snap, 90ms steps(2, end)), color var(--snap, 90ms steps(2, end)); } .ds-btn-secondary:hover:not(:disabled) { background: var(--ink, #1D1D1B); color: var(--paper, #EAE6DC); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ink, #1D1D1B); outline-offset: 2px; } .ds-btn-secondary:disabled { opacity: 0.55; cursor: wait; }"
+    },
+    {
+      "name": "Delegate Segmented Switch",
+      "kind": "nav",
+      "refersTo": "delegate-button",
+      "description": "Live GPU vs. CPU delegate toggle framed in 1.5px print ink with section-hued active fill.",
+      "html": "<div class=\"ds-delegate-switch\" role=\"group\" aria-label=\"Inference delegate\"><button type=\"button\" class=\"ds-del-btn ds-is-active\">GPU · RTX 3060</button><button type=\"button\" class=\"ds-del-btn\">CPU</button></div>",
+      "css": ".ds-delegate-switch { display: inline-flex; border: 1.5px solid var(--rule-strong, #1D1D1B); border-radius: 4px; overflow: hidden; } .ds-del-btn { appearance: none; border: none; background: var(--paper-field, #F5F2EA); color: var(--ink, #1D1D1B); font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 12px; font-weight: 600; padding: 6px 12px; cursor: pointer; white-space: nowrap; transition: background-color var(--snap, 90ms steps(2, end)), color var(--snap, 90ms steps(2, end)); } .ds-del-btn + .ds-del-btn { border-left: 1.5px solid var(--rule-strong, #1D1D1B); } .ds-del-btn.ds-is-active { background: var(--section-bg, #E8B923); color: var(--section-ink, #1D1D1B); } .ds-del-btn:focus-visible { outline: 2px solid var(--ink, #1D1D1B); outline-offset: -2px; }"
+    },
+    {
+      "name": "Fore-Edge Section Tab Rail",
+      "kind": "nav",
+      "refersTo": "fore-edge-tab",
+      "description": "Stepped right-edge vertical mode divider rail indexing all five DecisionMaker primitives by hue.",
+      "html": "<div class=\"ds-tab-rail\" role=\"tablist\" aria-label=\"Decision modes\"><button type=\"button\" role=\"tab\" class=\"ds-edge-tab ds-tab-choice ds-is-active\" aria-selected=\"true\">Choice</button><button type=\"button\" role=\"tab\" class=\"ds-edge-tab ds-tab-boolean\" aria-selected=\"false\">Boolean</button><button type=\"button\" role=\"tab\" class=\"ds-edge-tab ds-tab-score\" aria-selected=\"false\">Score</button><button type=\"button\" role=\"tab\" class=\"ds-edge-tab ds-tab-schema\" aria-selected=\"false\">Schema</button><button type=\"button\" role=\"tab\" class=\"ds-edge-tab ds-tab-fewshot\" aria-selected=\"false\">Few-Shot</button></div>",
+      "css": ".ds-tab-rail { display: flex; flex-direction: column; width: 52px; gap: 6px; padding: 8px 0 8px 6px; background: var(--desk, #2A2926); } .ds-edge-tab { appearance: none; min-height: 76px; margin-left: -2px; border: 1.5px solid var(--rule-strong, #1D1D1B); border-left: none; border-radius: 0 7px 7px 0; cursor: pointer; writing-mode: vertical-rl; text-orientation: mixed; display: flex; align-items: center; justify-content: center; font-family: var(--font-head, 'Archivo Narrow', 'Arial Narrow', sans-serif); font-size: 15px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; box-shadow: inset 5px 0 6px -4px rgba(0, 0, 0, 0.35), 2px 3px 6px rgba(0, 0, 0, 0.25); transition: transform var(--snap, 90ms steps(2, end)), margin-left var(--snap, 90ms steps(2, end)); } .ds-tab-choice { background: var(--hue-choice, #E8B923); color: var(--hue-choice-ink, #1D1D1B); } .ds-tab-boolean { background: var(--hue-boolean, #C44D16); color: var(--hue-boolean-ink, #FFFFFF); } .ds-tab-score { background: var(--hue-score, #357336); color: var(--hue-score-ink, #FFFFFF); } .ds-tab-schema { background: var(--hue-schema, #116E6B); color: var(--hue-schema-ink, #FFFFFF); } .ds-tab-fewshot { background: var(--hue-fewshot, #234B96); color: var(--hue-fewshot-ink, #FFFFFF); } .ds-edge-tab.ds-is-active { margin-left: -6px; padding-left: 5px; box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.28); } .ds-edge-tab:not(.ds-is-active):hover { transform: translateX(3px); } .ds-edge-tab:focus-visible { outline: 2px solid var(--ink, #1D1D1B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Preset Selector Chip",
+      "kind": "chip",
+      "refersTo": "preset-chip",
+      "description": "One-click monospace scenario chip resting on Tonal Band and inverting to Print Ink when active.",
+      "html": "<div class=\"ds-preset-bar\"><button type=\"button\" class=\"ds-preset-btn ds-is-selected\">Support</button><button type=\"button\" class=\"ds-preset-btn\">ODML Route</button></div>",
+      "css": ".ds-preset-bar { display: flex; gap: 6px; flex-wrap: wrap; } .ds-preset-btn { appearance: none; background: var(--paper-band, #E1DCD0); color: var(--ink, #1D1D1B); border: 1px solid var(--rule, #B8B3A5); border-radius: 3px; padding: 4px 9px; font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 11px; font-weight: 500; cursor: pointer; transition: background-color var(--snap, 90ms steps(2, end)), border-color var(--snap, 90ms steps(2, end)), color var(--snap, 90ms steps(2, end)); } .ds-preset-btn:hover, .ds-preset-btn.ds-is-selected { background: var(--ink, #1D1D1B); color: var(--paper, #EAE6DC); border-color: var(--ink, #1D1D1B); } .ds-preset-btn:focus-visible { outline: 2px solid var(--ink, #1D1D1B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Cardstock Text Input & Criteria Row",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Cream Field serif input paired with a monospace key badge, dual ink/section focus ring, and vermilion-hover remove control.",
+      "html": "<div class=\"ds-field-stack\"><label class=\"ds-field-label\" for=\"ds-sample-in\">Candidate Criteria</label><div class=\"ds-kv-row\"><input type=\"text\" class=\"ds-kv-key\" value=\"billing\" aria-label=\"Choice key\" /><input id=\"ds-sample-in\" type=\"text\" class=\"ds-text-input\" value=\"Payments, invoices, charges, subscriptions, or refunds\" /><button type=\"button\" class=\"ds-icon-remove\" aria-label=\"Remove choice\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 2l8 8M10 2l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" /></svg></button></div></div>",
+      "css": ".ds-field-stack { display: flex; flex-direction: column; gap: 6px; max-width: 520px; } .ds-field-label { font-family: var(--font-head, 'Archivo Narrow', 'Arial Narrow', sans-serif); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted, #52504A); } .ds-kv-row { display: grid; grid-template-columns: 98px minmax(0, 1fr) 28px; gap: 6px; align-items: center; } .ds-kv-key { font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 13px; font-weight: 600; padding: 7px 8px; background: var(--paper-band, #E1DCD0); border: 1px solid #8D887C; border-radius: 4px; color: var(--ink, #1D1D1B); width: 100%; } .ds-text-input { width: 100%; background: var(--paper-field, #F5F2EA); color: var(--ink, #1D1D1B); border: 1.5px solid #8D887C; border-radius: 4px; padding: 7px 10px; font-family: var(--font-body, 'Source Serif 4', Georgia, serif); font-size: 15px; line-height: 1.45; transition: border-color var(--snap, 90ms steps(2, end)); } .ds-kv-key:focus, .ds-text-input:focus { outline: 2px solid var(--section-bg, #E8B923); outline-offset: 1px; border-color: var(--ink, #1D1D1B); } .ds-icon-remove { appearance: none; width: 28px; height: 32px; border: 1px solid var(--rule, #B8B3A5); border-radius: 4px; background: transparent; color: var(--ink-muted, #52504A); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color var(--snap, 90ms steps(2, end)), color var(--snap, 90ms steps(2, end)), border-color var(--snap, 90ms steps(2, end)); } .ds-icon-remove:hover { background: var(--errata, #BE2B1A); color: var(--errata-ink, #FFFFFF); border-color: var(--errata, #BE2B1A); } .ds-icon-remove:focus-visible { outline: 2px solid var(--ink, #1D1D1B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Calibrated Verdict Box",
+      "kind": "card",
+      "refersTo": "verdict-box",
+      "description": "Flat Cream Field readout compartment displaying the uppercase winning verdict and section-hued numeric badge.",
+      "html": "<div class=\"ds-verdict-box\"><div><div class=\"ds-verdict-main\">BILLING</div><div class=\"ds-verdict-sub\">Confidence 0.942 · GPU · 15.5 ms</div></div><div class=\"ds-verdict-chip\">94.2%</div></div>",
+      "css": ".ds-verdict-box { background: var(--paper-field, #F5F2EA); border: 1.5px solid var(--rule-strong, #1D1D1B); border-radius: 5px; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 460px; } .ds-verdict-main { font-family: var(--font-head, 'Archivo Narrow', 'Arial Narrow', sans-serif); font-size: 36px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; color: var(--ink, #1D1D1B); } .ds-verdict-sub { font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 12px; color: var(--ink-muted, #52504A); margin-top: 5px; font-variant-numeric: tabular-nums; } .ds-verdict-chip { font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 6px 14px; border: 1.5px solid var(--rule-strong, #1D1D1B); border-radius: 4px; background: var(--section-bg, #E8B923); color: var(--section-ink, #1D1D1B); }"
+    },
+    {
+      "name": "Probability Meter with Threshold Pin",
+      "kind": "custom",
+      "refersTo": "probability-track",
+      "description": "Ranked tabular probability bars pairing a section-hued winning meter, charcoal runner-up, and 2px ink threshold marker.",
+      "html": "<div class=\"ds-prob-list\"><div class=\"ds-prob-row\"><div class=\"ds-prob-head\"><span class=\"ds-prob-name\">01 · billing</span><span class=\"ds-prob-val\">94.2% (0.942)</span></div><div class=\"ds-prob-track\"><div class=\"ds-prob-fill ds-is-win\" style=\"width:94.2%\"></div><div class=\"ds-threshold-pin\" style=\"left:50%\"></div></div></div><div class=\"ds-prob-row\"><div class=\"ds-prob-head\"><span class=\"ds-prob-name\">02 · shipping</span><span class=\"ds-prob-val\">3.6% (0.036)</span></div><div class=\"ds-prob-track\"><div class=\"ds-prob-fill\" style=\"width:3.6%\"></div><div class=\"ds-threshold-pin\" style=\"left:50%\"></div></div></div></div>",
+      "css": ".ds-prob-list { display: flex; flex-direction: column; gap: 12px; max-width: 460px; } .ds-prob-row { display: flex; flex-direction: column; gap: 4px; } .ds-prob-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink, #1D1D1B); } .ds-prob-name { font-weight: 600; } .ds-prob-val { white-space: nowrap; } .ds-prob-track { position: relative; height: 18px; background: var(--paper-band, #E1DCD0); border: 1px solid var(--rule-strong, #1D1D1B); border-radius: 3px; overflow: hidden; } .ds-prob-fill { height: 100%; background: #4E4C44; transition: width var(--snap, 90ms steps(2, end)); } .ds-prob-fill.ds-is-win { background: var(--section-bg, #E8B923); border-right: 1.5px solid var(--rule-strong, #1D1D1B); } .ds-threshold-pin { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink, #1D1D1B); z-index: 2; }"
+    },
+    {
+      "name": "Vermilion Errata Slip",
+      "kind": "custom",
+      "refersTo": "errata-slip",
+      "description": "High-contrast inline print-manual error slip for API, delegate, or input validation faults.",
+      "html": "<div class=\"ds-errata-slip\" role=\"alert\">ERRATA: At least two non-empty candidate criteria are required for ChoiceQuestion evaluation.</div>",
+      "css": ".ds-errata-slip { background: var(--errata, #BE2B1A); color: var(--errata-ink, #FFFFFF); border: 1.5px solid var(--ink, #1D1D1B); border-radius: 4px; padding: 10px 14px; font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 13px; line-height: 1.45; max-width: 460px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Boxed-Software Reference Manual",
+    "overview": "EG2 Decision Workbench treats an on-device single-pass machine learning engine like a tactile 1980s boxed-software reference manual opened flat on a dark work desk. Instead of a dark SaaS playground or a glowing green CRT cliché, every MediaPipe `DecisionMaker` primitive owns a color-indexed fore-edge section tab, an uncoated milk-acetate reading leaf, crisp 1px and 1.5px print ink rules, and calibrated tabular readouts.\n\nThe shipped build grounds the reading leaf over a dark matte binder-cloth desk (`#2A2926`) rather than a full-bleed colored viewport frame as initially sketched, anchoring the active section hue along the leaf's 5px right spine edge and stepped fore-edge tab rail while framing the left edge with a 34px punched binder gutter. Every interaction is crisp and mechanical—a two-step `90ms steps(2, end)` snap with zero slushy easing, zero nested card stacks, and zero decorative clutter, honoring the product commitment to a genuinely simple, retro, bloat-free local workbench.",
+    "keyCharacteristics": [
+      "Tactile manual leaf resting on dark binder cloth with a left punched spine gutter and five color-coded right fore-edge tabs.",
+      "Mode-indexed color system (`html[data-mode]`) where one active section hue governs primary actions, verdict badges, and winning meters at a time.",
+      "Strict three-voice typography pairing condensed print headings (`Archivo Narrow`), readable book serif prose (`Source Serif 4`), and tabular monospace telemetry (`JetBrains Mono`).",
+      "Flat interior UI surfaces separated exclusively by 1px and 1.5px ink rules and subtle cardstock tonal bands, reserving physical depth for the binder shell itself.",
+      "Two-step mechanical motion (`90ms steps(2, end)`) across buttons, tabs, borders, and probability bars, disabled cleanly under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Active Section Rule",
+        "body": "Exactly one mode hue governs the interior reading leaf at any moment via `html[data-mode]`, appearing only on the 5px right spine edge, active delegate segment, primary action button, winning verdict chip, winning probability bar fill, text selection, and focused input outline; all five hues appear simultaneously only on the fore-edge tab rail (and mobile top tab strip).",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast-Paired Ink Rule",
+        "body": "Every saturated section fill pairs strictly with its pre-verified ink token (`#1D1D1B` on Chrome Yellow at 9.16:1; `#FFFFFF` on Oxide Orange, Field Grass, Deep Teal, Binder Ultramarine, and Vermilion Errata at 4.75:1–8.34:1), and every light-hue fill is bounded by a 1.5px `#1D1D1B` print-ink rule so boundaries remain legible against cardstock.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Instrumentation Rule",
+        "body": "Every numeric telemetry value, latency readout, probability percentage, confidence score, threshold control, rubric index, and run-tape column sets `font-variant-numeric: tabular-nums` in JetBrains Mono so numbers never jitter across live GPU/CPU evaluations.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three-Voice Separation Rule",
+        "body": "Archivo Narrow handles uppercase structural headings, tabs, field labels, and action buttons; Source Serif 4 handles human-authored text and criteria prose; JetBrains Mono handles all keys, parameters, telemetry, errata, and calibrated numbers—never swap these voices across roles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Interior Rule",
+        "body": "Shadows and cardstock gradients live exclusively on the physical binder shell (leaf edge, punch holes, stepped fore-edge tabs); every surface inside the reading leaf is completely flat, separated only by 1px or 1.5px ink rules and paper tonal shifts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do bind every mode-specific accent through `html[data-mode]` (`--section-bg` and `--section-ink`) so only one section hue governs the interior reading leaf at a time.",
+      "Do pair every numeric probability, latency millisecond, confidence score, and tape readout with JetBrains Mono and `font-variant-numeric: tabular-nums`.",
+      "Do separate interior regions with crisp `1px` hairline (`#B8B3A5`) or `1.5px` print-ink (`#1D1D1B`) rules and stepped cardstock bands (`#F5F2EA`, `#EAE6DC`, `#E1DCD0`).",
+      "Do keep all interactive transitions on the mechanical `90ms steps(2, end)` snap and disable transitions under `prefers-reduced-motion: reduce`.",
+      "Do frame saturated fills (especially Chrome Yellow `#E8B923`) with a `1.5px solid #1D1D1B` ink rule and use pre-verified ink pairings (`#1D1D1B` on Choice; `#FFFFFF` on Boolean, Score, Schema, Few-Shot, and Errata)."
+    ],
+    "donts": [
+      "Don't add drop shadows, gradients, blur, or glassmorphism to components inside the reading leaf; physical depth belongs strictly to the outer binder shell, punch holes, and fore-edge tabs.",
+      "Don't nest cards inside cards or add decorative badges, emojis, eyebrow kickers, or filler captions—every surface inside the leaf must earn its ink.",
+      "Don't substitute smooth ease-in-out curves, spring physics, or ambient pulsing animations for the `90ms steps(2, end)` mechanical detent.",
+      "Don't use Vermilion Errata (`#BE2B1A`) for neutral highlights or mode branding; reserve it strictly for errata slips and destructive remove interactions.",
+      "Don't mix type voices across roles (never set body prose in condensed uppercase sans or live latency figures in proportional serif)."
+    ]
+  }
+}

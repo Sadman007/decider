@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Downloaded model weights (fetched by setup.sh)
+models/*.litertlm
+models/*.task
+models/*.part
+
+# Impeccable runtime artifacts (keep config.json, design.json, surfaces/)
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/reference/
+.impeccable/config.local.json
+
+# OS / logs
+.DS_Store
+*.log
