@@ -47,6 +47,10 @@ html[data-mode="vision"]  { --section-bg: var(--hue-vision);  --section-ink: var
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 ::selection {
   background: var(--section-bg);
   color: var(--section-ink);

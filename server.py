@@ -486,6 +486,17 @@ class VisionService:
     """Optional lazy-loaded multimodal EmbeddingGemma 2 (440M text+vision) classifier."""
 
     MODEL_ID = "google/embeddinggemma-2"
+    AD_GATE_CRITERIA: Dict[str, str] = {
+        "ad_or_promo": (
+            "Facebook sponsored advertisement, post with Ad label or Sponsored tag, "
+            "See details or Shop Now button, studio product photo on plain background, "
+            "brand promotional poster advertising a wallet, gadget, clothing, or consumer product"
+        ),
+        "organic_post": (
+            "Personal Facebook status update, long text discussion, news or opinion post, "
+            "code or software UI screenshot, meme, or candid everyday photo with no product sales pitch"
+        ),
+    }
 
     def __init__(self, gpu_name: Optional[str]) -> None:
         self.gpu_name = gpu_name
@@ -641,8 +652,28 @@ class VisionService:
             )
             top_key = paired[0][0]
             margin = paired[0][1] - (paired[1][1] if len(paired) > 1 else 0.0)
+
+            ad_gate_out = None
+            if req.ad_gate:
+                g_keys, g_mat, _ = self._get_criteria_matrix_unlocked(
+                    self.AD_GATE_CRITERIA, True, device
+                )
+                g_sims = g_mat @ q_vec
+                g_logits = (g_sims - float(np.max(g_sims))) / temp
+                g_exps = np.exp(g_logits)
+                g_probs = g_exps / float(np.sum(g_exps))
+                g_map = {k: float(p) for k, p in zip(g_keys, g_probs)}
+                p_ad = g_map.get("ad_or_promo", 0.0)
+                ad_gate_out = {
+                    "is_ad": p_ad >= 0.5,
+                    "p_ad": round(p_ad, 5),
+                    "p_organic": round(g_map.get("organic_post", 1.0 - p_ad), 5),
+                }
+
             return {
-                "selected_key": top_key,
+                "selected_key": "ad_or_promo" if (ad_gate_out and ad_gate_out["is_ad"]) else top_key,
+                "topic_selected_key": top_key,
+                "ad_gate": ad_gate_out,
                 "probabilities": {k: round(p, 5) for k, p, _ in paired},
                 "similarities": {k: round(s, 4) for k, _, s in paired},
                 "confidence": round(max(0.0, min(1.0, margin)), 5),
@@ -717,6 +748,7 @@ class VisionRequest(BaseModel):
     text: str = ""
     criteria: Dict[str, str]
     normalize_prior: bool = True
+    ad_gate: bool = True
     temperature: float = 0.0
     prewarm_only: bool = False
     delegate: Optional[DelegateName] = None

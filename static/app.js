@@ -121,9 +121,10 @@
       {
         name: "FB Feed",
         text: "",
+        adGate: true,
         criteria: [
           ["spam_or_scam", "Scam, phishing, crypto pump, get-rich-quick scheme, fake giveaway, gambling, or engagement-bait asking to comment or DM"],
-          ["ad_or_promo", "Sponsored advertisement, product sales pitch, discount code, flash sale, affiliate link, paid course promotion, or brand marketing"],
+          ["ad_or_promo", "Facebook Ad label, Sponsored post, See details or Shop Now button, studio product photo, discount code, brand poster selling a product or service"],
           ["politics_or_news", "National politics, government criticism, military, defense, war, weapons, border conflict, geopolitics, protests, or current affairs opinion"],
           ["relevant_tech", "Software engineering, on-device machine learning, AI models, Android, ChromeOS, Rust, Linux, developer tools, coding, or tech career"],
           ["relevant_life", "Living in Taiwan or Taipei, halal food and mosques, newborn baby care and parenting, pet cats, flights between Taipei and Dhaka, or personal finance"],
@@ -133,6 +134,7 @@
       {
         name: "General",
         text: "",
+        adGate: false,
         criteria: [
           ["ad_banner", "Sponsored ad, promotional poster, discount banner, or product sale"],
           ["meme_or_joke", "Internet meme, comic, joke screenshot, or viral reaction image"],
@@ -349,6 +351,9 @@
       $("vision-list").innerHTML = "";
       p.criteria.forEach(([k, d]) => addChoiceRow(k, d, "vision-list"));
       $("vision-text").value = p.text || "";
+      if (typeof p.adGate === "boolean") {
+        $("vision-ad-gate").checked = p.adGate;
+      }
     }
 
     [...$("preset-bar").children].forEach((btn, i) => {
@@ -497,6 +502,46 @@
         </div>`;
       })
       .join("")}</div>`;
+  }
+
+  function renderVisionResult(data) {
+    const entries = Object.entries(data.probabilities);
+    const gate = data.ad_gate;
+    if (gate) {
+      const flagged = gate.is_ad;
+      const headline = flagged ? "AD / PROMO" : data.selected_key;
+      const chipPct = flagged ? gate.p_ad * 100 : (data.probabilities[data.selected_key] ?? 0) * 100;
+      const sub = flagged
+        ? `Stage 1 ad gate triggered (${(gate.p_ad * 100).toFixed(1)}% ad) · Topic: ${data.topic_selected_key}`
+        : `Stage 1 organic (${(gate.p_organic * 100).toFixed(1)}%) · Confidence ${data.confidence.toFixed(3)}`;
+      resultArea.innerHTML = `
+        <div class="verdict-box">
+          <div>
+            <div class="verdict-main">${escapeHtml(headline)}</div>
+            <div class="verdict-sub">${escapeHtml(sub)}</div>
+          </div>
+          <div class="verdict-chip">${chipPct.toFixed(1)}%</div>
+        </div>
+        <div class="schema-stack">
+          <div class="schema-part">
+            <div class="schema-part-head">
+              <strong>STAGE 1 · AD GATE</strong>
+              <span>${flagged ? "AD / PROMO" : "ORGANIC"}</span>
+            </div>
+            ${renderProbRows([["ad_or_promo", gate.p_ad], ["organic_post", gate.p_organic]], flagged ? "ad_or_promo" : "organic_post", { thresholdPct: 50, ranked: false })}
+          </div>
+          <div class="schema-part">
+            <div class="schema-part-head">
+              <strong>STAGE 2 · TOPIC</strong>
+              <span>${escapeHtml(data.topic_selected_key || data.selected_key)}</span>
+            </div>
+            ${renderProbRows(entries, data.topic_selected_key || data.selected_key, { ranked: true })}
+          </div>
+        </div>
+      `;
+      return;
+    }
+    renderChoiceResult(data);
   }
 
   function renderChoiceResult(data) {
@@ -741,18 +786,22 @@
           text: $("vision-text").value,
           criteria: readChoiceCriteria("vision-list"),
           normalize_prior: $("vision-prior").checked,
+          ad_gate: $("vision-ad-gate").checked,
           temperature: Number($("vision-temp").value) || 0,
           delegate: state.delegate,
         });
         if (typeof data.prewarm_ms === "number") {
           telePrewarm.textContent = `${data.prewarm_ms.toFixed(1)} ms`;
         }
-        renderChoiceResult(data);
+        renderVisionResult(data);
+        const topPct = data.ad_gate?.is_ad
+          ? data.ad_gate.p_ad * 100
+          : (data.probabilities[data.selected_key] || 0) * 100;
         pushTape(
           data.delegate,
           "vision",
           data.eval_ms,
-          `${data.selected_key} (${((data.probabilities[data.selected_key] || 0) * 100).toFixed(1)}%)`
+          `${data.selected_key} (${topPct.toFixed(1)}%)`
         );
       }
 
