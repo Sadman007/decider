@@ -33,13 +33,7 @@ You can also force CPU-only mode explicitly:
 DECISION_DELEGATE=cpu .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8000
 ```
 
-CLI smoke test (no web UI):
-
-```bash
-.venv/bin/python demo_eg2_decision.py
-```
-
-## Features & Endpoints
+## Endpoints
 
 - `GET /api/status` — active delegate, available delegates (`gpu` / `cpu`), model metadata, load timings
 - `POST /api/choice` — zero-shot classification (`ChoiceQuestion`, `prewarm_choice`, `normalize_prior`, `temperature`)
