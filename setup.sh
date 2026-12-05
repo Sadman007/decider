@@ -63,13 +63,22 @@ if [[ ! -x "$VENV_DIR/bin/python" ]]; then
   fi
 fi
 
-echo "==> Installing Python dependencies..."
-"$VENV_DIR/bin/pip" install --upgrade pip --quiet
-"$VENV_DIR/bin/pip" install --quiet -r "$ROOT_DIR/requirements.txt"
+echo "==> Checking Python dependencies..."
+if "$VENV_DIR/bin/python" -c "import mediapipe, fastapi, uvicorn, pydantic" >/dev/null 2>&1; then
+  echo "    Core dependencies already installed."
+else
+  echo "    Installing core dependencies..."
+  "$VENV_DIR/bin/pip" install --upgrade pip --quiet
+  "$VENV_DIR/bin/pip" install --quiet -r "$ROOT_DIR/requirements.txt"
+fi
 
 if [[ "$WITH_VISION" == "true" ]]; then
-  echo "==> Installing optional Vision dependencies (PyTorch + sentence-transformers)..."
-  "$VENV_DIR/bin/pip" install -r "$ROOT_DIR/requirements-vision.txt"
+  if "$VENV_DIR/bin/python" -c "import torch, sentence_transformers, PIL" >/dev/null 2>&1; then
+    echo "    Vision dependencies already installed."
+  else
+    echo "==> Installing optional Vision dependencies (PyTorch + sentence-transformers)..."
+    "$VENV_DIR/bin/pip" install -r "$ROOT_DIR/requirements-vision.txt"
+  fi
 fi
 
 echo "==> Checking EmbeddingGemma 2 model (~157 MB, Apache 2.0)..."
